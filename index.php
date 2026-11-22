@@ -1,28 +1,55 @@
 <?php
-  session_start();
-  error_reporting(0);
-  if($_POST['clogin']){
-    $tuser=$_POST['tuser'];
-    $tpass=md5($_POST['tpass']);
-    require_once'config.php';
-    $db=new Database();
+session_start();
 
-    $ada=$db->countWhere("users",[
-      'user'=>$tuser,
-      'pass'=>$tpass
+error_reporting(0);
+
+if (isset($_POST['clogin'])) {
+
+    $tuser = $_POST['tuser'];
+    $tpass = md5($_POST['tpass']);
+
+    require_once __DIR__ . '/config.php';
+
+    $db = new Database();
+
+    $ada = $db->countWhere("users", [
+        'user' => $tuser,
+        'pass' => $tpass
     ]);
 
-    if ($ada>0) {
-      $d=$db->get("users",['user'=>$tuser]);
-      $role=$d['role'];
+    if ($ada > 0) {
 
-      $_SESSION[$role]=true;
-      header("location: ./$role");
-    }else{
-      echo "<script>alert('Usermane atau Password salah!');</script>";
+        $d = $db->get("users", [
+            'user' => $tuser
+        ]);
+
+        $role = $d['role'];
+
+        if ($role == 'pemilik') {
+
+            $_SESSION['pemilik'] = true;
+
+            header("Location: ./pemilik/index.php");
+            exit;
+
+        } else {
+
+            echo "<script>
+                alert('Role pengguna tidak dikenali!');
+            </script>";
+
+        }
+
+    } else {
+
+        echo "<script>
+            alert('Username atau Password salah!');
+        </script>";
+
     }
-  }
-  ?>
+}
+?>
+
   
 <!doctype html>
 <html lang="en">
