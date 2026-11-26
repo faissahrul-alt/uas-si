@@ -15,7 +15,9 @@ $halaman = [
     'riwayat_penjualan' => 'karyawan/riwayat_penjualan.php',
     'laporan_penjualan' => 'karyawan/laporan_penjualan.php',
     'detail_penjualan' => 'karyawan/detail_penjualan.php'
+
 ];
+
 
 $file = $halaman[$page] ?? 'dashboard.php';
 ?>
