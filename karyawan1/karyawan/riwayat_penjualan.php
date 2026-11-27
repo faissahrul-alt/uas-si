@@ -151,11 +151,6 @@ while ($detail = mysqli_fetch_assoc($query_detail)) {
     <h1>Riwayat Penjualan</h1>
     <p>Daftar seluruh transaksi penjualan.</p>
 
-<a href="index.php?page=penjualan" class="btn btn-light border mb-3">
-    <i class="bi bi-arrow-left me-1"></i>
-    Kembali
-</a>
-
     <div class="table-container">
 
         <table class="tabel-riwayat">

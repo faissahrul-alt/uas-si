@@ -1,37 +1,64 @@
 <?php
-  session_start();
+session_start();
+
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
-  if (isset($_POST['clogin'])) {
-    $tuser=$_POST['tuser'];
-    $tpass=md5($_POST['tpass']);
-    require_once'config.php';
-    $db=new Database();
 
-    $ada=$db->countWhere("users",[
-      'user'=>$tuser,
-      'pass'=>$tpass
+if (isset($_POST['clogin'])) {
+
+    $tuser = $_POST['tuser'];
+    $tpass = md5($_POST['tpass']);
+
+    require_once 'config.php';
+    $db = new Database();
+
+    $ada = $db->countWhere("users", [
+        'user' => $tuser,
+        'pass' => $tpass
     ]);
 
-    if ($ada>0) {
-      $d=$db->get("users",['user'=>$tuser]);
-      $role=$d['role'];
+    if ($ada > 0) {
 
-  $_SESSION[$role] = true;
+        $d = $db->get("users", [
+            'user' => $tuser
+        ]);
 
-if ($role == 'pemilik') {
-    header("Location: ./pemilik/");
-    exit;
-} elseif ($role == 'karyawan') {
-    header("Location: ./karyawan1/");
-    exit;
-}
-    }else{
-      echo "<script>alert('Usermane atau Password salah!');</script>";
+        $role = $d['role'];
+
+        // Simpan session login
+        session_regenerate_id(true);
+
+        $_SESSION[$role] = true;
+
+        // Simpan ID user untuk transaksi
+        $_SESSION['id_user'] = $d['id_user'];
+
+        // Simpan username
+        $_SESSION['user'] = $d['user'];
+
+        if ($role == 'pemilik') {
+
+            header("Location: ./pemilik/");
+            exit;
+
+        } elseif ($role == 'karyawan') {
+
+            header("Location: ./karyawan1/");
+            exit;
+
+        } else {
+
+            echo "<script>alert('Role pengguna tidak dikenali!');</script>";
+        }
+
+    } else {
+
+        echo "<script>alert('Username atau Password salah!');</script>";
+
     }
-  }
-  ?>
+}
+?>
   
 <!doctype html>
 <html lang="en">

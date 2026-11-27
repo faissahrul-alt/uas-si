@@ -1,3 +1,4 @@
+
 <?php
 include_once(__DIR__ . "/../config.php");
 
@@ -86,7 +87,7 @@ while ($produk = mysqli_fetch_assoc($query_produk)) {
     .btn-simpan {
         background: #198754;
         color: white;
-        padding: 12px 20px;
+        padding: 11px 20px;
         border: none;
         border-radius: 6px;
         cursor: pointer;
@@ -94,38 +95,71 @@ while ($produk = mysqli_fetch_assoc($query_produk)) {
 
     .btn-kembali {
         display: inline-block;
-        padding: 12px 20px;
+        padding: 11px 20px;
         background: #6c757d;
         color: white;
         text-decoration: none;
         border-radius: 6px;
     }
 
+    /* Metode pembayaran */
+    .metode-pembayaran {
+        margin-top: 22px;
+    }
+
+    .metode-pembayaran select {
+        width: 250px;
+        max-width: 100%;
+        margin-top: 8px;
+    }
+
+    /* Total belanja lebih ringkas */
     .total-box {
-        text-align: right;
-        margin-top: 25px;
-        padding: 20px;
-        background: #f8f9fa;
-        border-radius: 10px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 25px;
+        margin-top: 22px;
+        padding: 15px 5px;
+        border-top: 1px solid #ddd;
+    }
+
+    .total-box p {
+        margin: 0;
+        color: #555;
+        font-weight: 600;
     }
 
     .total-box h2 {
+        margin: 0;
         color: #198754;
+        font-size: 22px;
     }
 
+    /* Tombol transaksi */
     .aksi-transaksi {
         display: flex;
+        justify-content: flex-end;
         gap: 10px;
-        margin-top: 25px;
+        margin-top: 10px;
     }
 
     @media (max-width: 700px) {
+        .transaksi-container {
+            overflow-x: auto;
+            padding: 15px;
+        }
+
         .tabel-produk {
             min-width: 700px;
         }
 
-        .transaksi-container {
-            overflow-x: auto;
+        .total-box {
+            gap: 15px;
+        }
+
+        .aksi-transaksi {
+            flex-wrap: wrap;
         }
     }
 </style>
@@ -135,7 +169,8 @@ while ($produk = mysqli_fetch_assoc($query_produk)) {
 
 <div class="transaksi-container">
 
-    <form action="proses/penjualan_proses.php" method="POST"
+    <form action="proses/penjualan_proses.php"
+          method="POST"
           id="form_penjualan">
 
         <h3>Detail Produk</h3>
@@ -158,43 +193,46 @@ while ($produk = mysqli_fetch_assoc($query_produk)) {
 
         </table>
 
-        <button type="button" class="btn-tambah"
+        <button type="button"
+                class="btn-tambah"
                 onclick="tambahProduk()">
             + Tambah Produk
         </button>
 
-        <br><br>
+        <div class="metode-pembayaran">
 
-        <label>Metode Pembayaran</label><br>
+            <label>Metode Pembayaran</label>
+            <br>
 
-        <select name="metode_pembayaran" required>
-            <option value="">Pilih Metode Pembayaran</option>
-            <option value="Tunai">Tunai</option>
-            <option value="QRIS">QRIS</option>
-            <option value="Transfer">Transfer</option>
-        </select>
+            <select name="metode_pembayaran" required>
+                <option value="">Pilih Metode Pembayaran</option>
+                <option value="Tunai">Tunai</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer">Transfer</option>
+            </select>
+
+        </div>
 
         <div class="total-box">
 
             <p>Total Belanja</p>
 
-            <h2 id="total_belanja">
-                Rp 0
-            </h2>
+            <h2 id="total_belanja">Rp 0</h2>
 
         </div>
 
         <div class="aksi-transaksi">
 
-            <button type="submit" name="simpan"
-                    class="btn-simpan">
-                Simpan Transaksi
-            </button>
-
             <a href="index.php?page=penjualan"
                class="btn-kembali">
                 Kembali
             </a>
+
+            <button type="submit"
+                    name="simpan"
+                    class="btn-simpan">
+                Simpan Transaksi
+            </button>
 
         </div>
 

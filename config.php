@@ -1,4 +1,3 @@
-
 <?php
 
 class Database
@@ -11,10 +10,11 @@ class Database
     private $dbname = "mirasa_putra";
     private $port = "3306";
 
+    private $lastError = '';
+
     public function __construct()
     {
         try {
-
             $this->db = new PDO(
                 "mysql:host=$this->servername;port=$this->port;dbname=$this->dbname;charset=utf8mb4",
                 $this->username,
@@ -32,12 +32,15 @@ class Database
             );
 
         } catch (PDOException $e) {
-
             die("Koneksi database gagal: " . $e->getMessage());
-
         }
     }
 
+    // Mengambil pesan error terakhir
+    public function getLastError()
+    {
+        return $this->lastError;
+    }
 
     // Menampilkan semua data
     public function show($tabel)
@@ -47,7 +50,6 @@ class Database
 
         return $query->fetchAll();
     }
-
 
     // Menampilkan data berdasarkan kondisi
     public function getWhere($tabel, $where)
@@ -71,7 +73,6 @@ class Database
         return $query->fetchAll();
     }
 
-
     // Mengambil satu data
     public function get($tabel, $where)
     {
@@ -94,35 +95,30 @@ class Database
         return $query->fetch();
     }
 
+    // Menghitung data
+    public function countWhere($tabel, $where = [])
+    {
+        $values = [];
 
+        $sql = "SELECT COUNT(*) FROM $tabel";
 
-// Menghitung data berdasarkan kondisi
-public function countWhere($tabel, $where = [])
-{
-    $values = [];
+        if (!empty($where)) {
+            $setCondition = [];
 
-    $sql = "SELECT COUNT(*) FROM $tabel";
+            foreach ($where as $key => $value) {
+                $setCondition[] = "$key = ?";
+                $values[] = $value;
+            }
 
-    if (!empty($where)) {
-        $setCondition = [];
-
-        foreach ($where as $key => $value) {
-            $setCondition[] = "$key = ?";
-            $values[] = $value;
+            $condition = implode(" AND ", $setCondition);
+            $sql .= " WHERE $condition";
         }
 
-        $condition = implode(" AND ", $setCondition);
+        $query = $this->db->prepare($sql);
+        $query->execute($values);
 
-        $sql .= " WHERE $condition";
+        return $query->fetchColumn();
     }
-
-    $query = $this->db->prepare($sql);
-    $query->execute($values);
-
-    return $query->fetchColumn();
-}
-
-
 
     // Menghapus data
     public function del($tabel, $where)
@@ -146,11 +142,15 @@ public function countWhere($tabel, $where = [])
         return $query->rowCount();
     }
 
-
     // Menambahkan data
     public function insert($table, $data = [])
     {
+        $this->lastError = '';
+
         try {
+            if (empty($data)) {
+                throw new Exception("Data yang akan disimpan kosong.");
+            }
 
             $columnsArray = array_keys($data);
             $columnsString = implode(',', $columnsArray);
@@ -170,18 +170,23 @@ public function countWhere($tabel, $where = [])
 
             return 1;
 
-        } catch (PDOException $e) {
+        } catch (Throwable $e) {
+            $this->lastError = $e->getMessage();
+            error_log("Database Insert Error: " . $this->lastError);
 
             return 0;
-
         }
     }
-
 
     // Mengubah data
     public function save($tabel, $setvals = [], $condition = [])
     {
+        $this->lastError = '';
+
         try {
+            if (empty($setvals) || empty($condition)) {
+                throw new Exception("Data update atau kondisi tidak boleh kosong.");
+            }
 
             $setExp = [];
             $values = [];
@@ -211,13 +216,13 @@ public function countWhere($tabel, $where = [])
 
             return 1;
 
-        } catch (PDOException $e) {
+        } catch (Throwable $e) {
+            $this->lastError = $e->getMessage();
+            error_log("Database Update Error: " . $this->lastError);
 
             return 0;
-
         }
     }
-
 
     // Menjalankan query SQL
     public function sql($sql)
@@ -228,6 +233,52 @@ public function countWhere($tabel, $where = [])
         return $query->fetchAll();
     }
 
+    // Memulai transaksi
+    public function beginTransaction()
+    {
+        return $this->db->beginTransaction();
+    }
+
+    // Menyimpan transaksi
+    public function commit()
+    {
+        return $this->db->commit();
+    }
+
+    // Membatalkan transaksi
+    public function rollBack()
+    {
+        if ($this->db->inTransaction()) {
+            return $this->db->rollBack();
+        }
+
+        return false;
+    }
+
+    // Mengambil ID terakhir
+    public function lastInsertId()
+    {
+        return $this->db->lastInsertId();
+    }
+
+    // Menjalankan query dengan parameter
+    public function execute($sql, $params = [])
+    {
+        $this->lastError = '';
+
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute($params);
+
+            return $stmt->rowCount();
+
+        } catch (Throwable $e) {
+            $this->lastError = $e->getMessage();
+            error_log("Database Execute Error: " . $this->lastError);
+
+            return false;
+        }
+    }
 }
 
 ?>
