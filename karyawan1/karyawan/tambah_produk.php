@@ -27,7 +27,10 @@ $kategori = mysqli_query($conn, "SELECT * FROM kategori");
                     </h3>
                 </div>
 
-                <form action="proses/produk_proses.php" method="POST">
+                <!-- enctype ditambahkan untuk upload foto -->
+                <form action="proses/produk_proses.php"
+                      method="POST"
+                      enctype="multipart/form-data">
 
                     <div class="card-body">
 
@@ -107,6 +110,23 @@ $kategori = mysqli_query($conn, "SELECT * FROM kategori");
                                    min="0"
                                    placeholder="Masukkan jumlah stok awal"
                                    required>
+                        </div>
+
+                        <!-- FOTO PRODUK -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Foto Produk
+                            </label>
+
+                            <input type="file"
+                                   name="foto_produk"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.webp">
+
+                            <div class="form-text">
+                                Format JPG, JPEG, PNG, atau WEBP.
+                                Maksimal ukuran 10 MB.
+                            </div>
                         </div>
 
                     </div>

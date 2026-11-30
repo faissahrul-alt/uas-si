@@ -1,35 +1,55 @@
+
 <?php
 session_start();
 error_reporting(0);
-if($_POST['clogin']){
 
-  $tuser=$_POST['tuser'];
-  $tpass=md5($_POST['tpass']);
+if (isset($_POST['clogin'])) {
 
-  require_once '../config.php';
-  $db=new Database();
+    $tuser = trim($_POST['tuser'] ?? '');
+    $tpass = md5($_POST['tpass'] ?? '');
 
-  $ada=$db->countWhere("users",[
-    'user'=>$tuser,
-    'pass'=>$tpass
-  ]);
+    require_once __DIR__ . '/config.php';
+    $db = new Database();
 
-  if($ada>0){$d=$db->get("users",['user'=>$tuser]);
-    $role=$d['role'];
+    $ada = $db->countWhere("users", [
+        'user' => $tuser,
+        'pass' => $tpass
+    ]);
 
-    $_SESSION[$role]=true;
-    header("location: ./$role");
-  }else{
-    echo "<script>alert('Username atau Password salah!');</script>";
-  }
+    if ($ada > 0) {
 
-  // $sql="select count(*) from users where user='$tuser' and pass=md5('$tpass')";
-  // $conn->query($sql)
+        $d = $db->get("users", [
+            'user' => $tuser
+        ]);
 
+        $role = $d['role'];
 
+        // Regenerasi session
+        session_regenerate_id(true);
+
+        // Simpan data akun
+        $_SESSION[$role] = true;
+        $_SESSION['id_user'] = (int)$d['id_user'];
+        $_SESSION['nama'] = $d['nama'];
+        $_SESSION['user'] = $d['user'];
+
+        // Tentukan tujuan berdasarkan role
+        if ($role === 'pemilik') {
+            header("Location: ../pemilik/");
+            exit;
+        } elseif ($role === 'karyawan') {
+            header("Location: ../karyawan1/");
+            exit;
+        } else {
+            session_unset();
+            echo "<script>alert('Role akun tidak dikenali!');</script>";
+            exit;
+        }
+
+    } else {
+        echo "<script>alert('Username atau Password salah!');</script>";
+    }
 }
-
-
 ?>
 
 <!doctype html>
@@ -96,7 +116,7 @@ if($_POST['clogin']){
 
     <!--begin::Accessibility Features-->
     <meta name="supported-color-schemes" content="light dark" />
-    <link rel="preload" href="./assets/css/adminlte.css" as="style" />
+    <link rel="preload" href="./assest/css/adminlte.css" as="style" />
     <!--end::Accessibility Features-->
 
     <!--begin::Fonts-->
@@ -127,7 +147,7 @@ if($_POST['clogin']){
     <!--end::Third Party Plugin(Bootstrap Icons)-->
 
     <!--begin::Required Plugin(AdminLTE)-->
-    <link rel="stylesheet" href="./assets/css/adminlte.css" />
+    <link rel="stylesheet" href="../assest/css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
 
     <style>

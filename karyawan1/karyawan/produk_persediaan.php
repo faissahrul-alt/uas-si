@@ -2,19 +2,47 @@
 <?php
 include_once __DIR__ . "/../config.php";
 
+// Folder foto produk
+$folderFoto = "../uploads/produk/";
+
 // Mengambil produk aktif
-$query_aktif = mysqli_query($conn,
+$query_aktif = mysqli_query(
+    $conn,
     "SELECT * FROM produk WHERE status_produk = 1 ORDER BY id_produk DESC"
 );
 
 // Mengambil produk nonaktif
-$query_nonaktif = mysqli_query($conn,
+$query_nonaktif = mysqli_query(
+    $conn,
     "SELECT * FROM produk WHERE status_produk = 0 ORDER BY id_produk DESC"
 );
 
 $total_aktif = mysqli_num_rows($query_aktif);
 $total_nonaktif = mysqli_num_rows($query_nonaktif);
 ?>
+
+<style>
+.foto-produk-tabel {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid #e5eaf1;
+}
+
+.foto-kosong {
+    width: 65px;
+    height: 65px;
+    border-radius: 9px;
+    background: #f0f4fa;
+    color: #8a99ad;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    text-align: center;
+}
+</style>
 
 <div class="container-fluid">
 
@@ -102,6 +130,7 @@ $total_nonaktif = mysqli_num_rows($query_nonaktif);
                     <thead class="table-light">
                         <tr>
                             <th>No</th>
+                            <th>Foto</th>
                             <th>Nama Produk</th>
                             <th>Harga</th>
                             <th>Stok</th>
@@ -121,6 +150,22 @@ $total_nonaktif = mysqli_num_rows($query_nonaktif);
 
                             <tr>
                                 <td><?= $no++ ?></td>
+
+                                <!-- FOTO PRODUK -->
+                                <td>
+                                    <?php if (!empty($data['foto'])): ?>
+                                        <img
+                                            src="<?= $folderFoto . rawurlencode($data['foto']) ?>"
+                                            class="foto-produk-tabel"
+                                            alt="Foto Produk"
+                                            loading="lazy"
+                                        >
+                                    <?php else: ?>
+                                        <span class="foto-kosong">
+                                            Belum ada foto
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
 
                                 <td class="fw-semibold">
                                     <?= htmlspecialchars($data['nama_produk']) ?>
@@ -180,7 +225,7 @@ $total_nonaktif = mysqli_num_rows($query_nonaktif);
                     <?php else: ?>
 
                         <tr>
-                            <td colspan="6" class="text-center text-secondary py-4">
+                            <td colspan="7" class="text-center text-secondary py-4">
                                 Belum ada produk aktif.
                             </td>
                         </tr>
@@ -193,7 +238,6 @@ $total_nonaktif = mysqli_num_rows($query_nonaktif);
             </div>
         </div>
     </div>
-
 
     <!-- PRODUK NONAKTIF -->
     <div class="card shadow-sm mb-4">
@@ -213,6 +257,7 @@ $total_nonaktif = mysqli_num_rows($query_nonaktif);
                     <thead class="table-light">
                         <tr>
                             <th>No</th>
+                            <th>Foto</th>
                             <th>Nama Produk</th>
                             <th>Harga</th>
                             <th>Stok</th>
@@ -232,6 +277,22 @@ $total_nonaktif = mysqli_num_rows($query_nonaktif);
 
                             <tr>
                                 <td><?= $no++ ?></td>
+
+                                <!-- FOTO PRODUK -->
+                                <td>
+                                    <?php if (!empty($data['foto'])): ?>
+                                        <img
+                                            src="<?= $folderFoto . rawurlencode($data['foto']) ?>"
+                                            class="foto-produk-tabel"
+                                            alt="Foto Produk"
+                                            loading="lazy"
+                                        >
+                                    <?php else: ?>
+                                        <span class="foto-kosong">
+                                            Belum ada foto
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
 
                                 <td class="fw-semibold">
                                     <?= htmlspecialchars($data['nama_produk']) ?>
@@ -277,7 +338,7 @@ $total_nonaktif = mysqli_num_rows($query_nonaktif);
                     <?php else: ?>
 
                         <tr>
-                            <td colspan="6" class="text-center text-secondary py-4">
+                            <td colspan="7" class="text-center text-secondary py-4">
                                 Belum ada produk nonaktif.
                             </td>
                         </tr>

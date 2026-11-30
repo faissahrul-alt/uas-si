@@ -419,7 +419,7 @@ $p = $_GET['page'] ?? 'dashboard';
             <a href="./index.php" class="brand-link">
 
                 <img
-                    src="../assest/img/logo-mirasa-putra.jpg"
+                    src="../assest/img/logo.jfif"
                     alt="Logo Mirasa Putra"
                     class="brand-image shadow"
                     style="

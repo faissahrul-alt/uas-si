@@ -13,8 +13,8 @@ $page = $_GET['page'] ?? 'home';
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="../assets/css/adminlte.css" />
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assest/css/adminlte.css" />
+    <link rel="stylesheet" href="../assest/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -146,7 +146,7 @@ $page = $_GET['page'] ?? 'home';
         <div class="container-fluid">
           <a href="index.php" class="navbar-brand d-flex align-items-center">
             <img
-              src="../assets/image/logo.jfif"
+              src="../assest/img/logo.jfif"
               alt="Mirasa Putra Logo"
               width="60"
               height="50"
@@ -221,21 +221,21 @@ $page = $_GET['page'] ?? 'home';
 
                     <div class="carousel-inner">
                       <div class="carousel-item active">
-                        <img src="../assets/image/foto1.jfif" class="d-block w-100" alt="Foto 1" style="height: 320px; object-fit: cover;">
+                        <img src="../assest/img/foto1.jfif" class="d-block w-100" alt="Foto 1" style="height: 320px; object-fit: cover;">
                         <div class="carousel-caption">
   <h5>Aneka Camilan &amp; Oleh-Oleh Pilihan</h5>
   <p class="mb-0">Pilihan lengkap jajanan tradisional dan modern khas Purbalingga yang selalu baru setiap hari.</p>
 </div>
                       </div>
                       <div class="carousel-item">
-                        <img src="../assets/image/foto2.webp" class="d-block w-100" alt="Foto 2" style="height: 320px; object-fit: cover;">
+                        <img src="../assest/img/foto2.webp" class="d-block w-100" alt="Foto 2" style="height: 320px; object-fit: cover;">
                         <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
                           <h5>Kemasan Praktis & Higienis</h5>
                           <p>Tersedia dalam berbagai ukuran kemasan siap bawa, cocok untuk stok di rumah maupun bingkisan.</p>
                         </div>
                       </div>
                       <div class="carousel-item">
-                        <img src="../assets/image/foto3.jfif" class="d-block w-100" alt="Foto 3" style="height: 320px; object-fit: cover;">
+                        <img src="../assest/img/foto3.jfif" class="d-block w-100" alt="Foto 3" style="height: 320px; object-fit: cover;">
                         <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
                           <h5>Layanan Ramah & Cepat</h5>
                           <p>Belanja langsung di toko atau pesan praktis lewat WhatsApp dengan respons cepat.</p>
@@ -294,7 +294,7 @@ $page = $_GET['page'] ?? 'home';
                   <div class="col-12 col-sm-6 col-lg-3">
                     <div class="card border-0 shadow-sm h-100 overflow-hidden" >
                       <img
-                        src="../assets/image/foto1.jfif"
+                        src="../assest/img/foto1.jfif"
                         class="card-img-top"
                         alt="Cuplikan Galeri 1"
                         style="height: 170px; object-fit: cover;"
@@ -308,7 +308,7 @@ $page = $_GET['page'] ?? 'home';
                   <div class="col-12 col-sm-6 col-lg-3">
                     <div class="card border-0 shadow-sm h-100 overflow-hidden" style="background-color:#741b2b">
                       <img
-                        src="../assets/image/foto2.webp"
+                        src="../assest/img/foto2.webp"
                         class="card-img-top"
                         alt="Cuplikan Galeri 2"
                         style="height: 170px; object-fit: cover;"
@@ -322,7 +322,7 @@ $page = $_GET['page'] ?? 'home';
                   <div class="col-12 col-sm-6 col-lg-3">
                     <div class="card border-0 shadow-sm h-100 overflow-hidden" style="background-color:#741b2b">
                       <img
-                        src="../assets/image/foto3.jfif"
+                        src="../assest/img/foto3.jfif"
                         class="card-img-top"
                         alt="Cuplikan Galeri 3"
                         style="height: 170px; object-fit: cover;"
@@ -336,7 +336,7 @@ $page = $_GET['page'] ?? 'home';
                   <div class="col-12 col-sm-6 col-lg-3">
                     <div class="card border-0 shadow-sm h-100 overflow-hidden">
                       <img
-                        src="../assets/image/logo.jfif"
+                        src="../assest/img/logo.jfif"
                         class="card-img-top"
                         alt="Cuplikan Galeri 4"
                         style="height: 170px; object-fit: cover;"
@@ -397,6 +397,6 @@ $page = $_GET['page'] ?? 'home';
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
       crossorigin="anonymous"
     ></script>
-    <script src="../assets/js/adminlte.js"></script>
+    <script src="../assest/js/adminlte.js"></script>
   </body>
 </html>

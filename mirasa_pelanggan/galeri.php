@@ -82,7 +82,7 @@
         <figure class="card gallery-card h-100 mb-0 overflow-hidden">
           <div class="ratio ratio-4x3 bg-dark">
             <video controls preload="metadata" playsinline>
-              <source src="./assets/image/kb.mp4" type="video/mp4">
+              <source src="../assest/img/kb.mp4" type="video/mp4">
               Browser kamu tidak mendukung pemutaran video.
             </video>
           </div>
@@ -99,7 +99,7 @@
         <figure class="card gallery-card h-100 mb-0 overflow-hidden">
           <div class="ratio ratio-4x3 bg-dark">
             <video controls preload="metadata" playsinline>
-              <source src="./assets/image/SDN1.mp4" type="video/mp4">
+              <source src="../assest/img/SDN1.mp4" type="video/mp4">
               Browser kamu tidak mendukung pemutaran video.
             </video>
           </div>
@@ -116,7 +116,7 @@
         <figure class="card gallery-card h-100 mb-0 overflow-hidden">
           <div class="ratio ratio-4x3 bg-dark">
             <video controls preload="metadata" playsinline>
-              <source src="./assets/image/SDN1.mp4" type="video/mp4">
+              <source src="../assest/img/SDN1.mp4" type="video/mp4">
               Browser kamu tidak mendukung pemutaran video.
             </video>
           </div>
@@ -133,7 +133,7 @@
         <figure class="card gallery-card h-100 mb-0 overflow-hidden">
           <div class="ratio ratio-4x3 bg-dark">
             <video controls preload="metadata" playsinline>
-              <source src="./assets/image/sdbancar.mp4" type="video/mp4">
+              <source src="../assest/img/sdbancar.mp4" type="video/mp4">
               Browser kamu tidak mendukung pemutaran video.
             </video>
           </div>
@@ -150,7 +150,7 @@
         <figure class="card gallery-card h-100 mb-0 overflow-hidden">
           <div class="ratio ratio-4x3 bg-dark">
             <video controls preload="metadata" playsinline>
-              <source src="./assets/image/sdbancar.mp4" type="video/mp4">
+              <source src="../assest/img/sdbancar.mp4" type="video/mp4">
               Browser kamu tidak mendukung pemutaran video.
             </video>
           </div>

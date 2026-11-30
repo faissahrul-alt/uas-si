@@ -1,187 +1,260 @@
+
 <?php
 require_once './config.php';
+
 $db = new Database();
 
-//$tcari = $_POST['tcari'] ?? $_GET['tcari'] ?? '';
+// Ambil kata pencarian
+$tcari = $_POST['tcari'] ?? $_GET['tcari'] ?? '';
 
 if (!empty($tcari)) {
-  $tcari_aman = addslashes($tcari);
-  $data = $db->sql("SELECT * FROM produk WHERE nama_produk LIKE '%$tcari_aman%'");
+    $tcari_aman = addslashes($tcari);
+    $data = $db->sql(
+        "SELECT * FROM produk
+         WHERE nama_produk LIKE '%$tcari_aman%'"
+    );
 } else {
-  $data = $db->show("produk");
+    $data = $db->show("produk");
 }
 ?>
 
 <style>
-  .menu-favorit-section {
+.menu-favorit-section {
     padding: 40px 16px;
-    background-color:#F8F4EC;
+    background: #fbf7ef;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
+}
 
-  .menu-favorit-header {
+.menu-favorit-header {
     text-align: center;
-    margin-bottom: 28px;
-  }
+    margin-bottom: 35px;
+}
 
-  .menu-favorit-header .subtitle {
-    color: #d97706;
-    font-style: italic;
-    font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 6px;
-  }
-
-  .menu-favorit-header h2 {
-    font-size: 28px;
-    color: #1f2937;
-    margin: 0 0 10px 0;
+.menu-favorit-header .subtitle {
+    color: #a4772b;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
     font-weight: 700;
-  }
+}
 
-  .menu-favorit-header .quote {
-    color: #4b5563;
-    max-width: 600px;
-    margin: 0 auto;
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  .produk-img {
-    height: 150px;
-    object-fit: cover;
-  }
-
-  @media (min-width: 768px) {
-    .produk-img {
-      height: 180px;
-    }
-    <style>
-  .menu-favorit-section {
-    padding: 40px 16px;
-    background-color:#F8F4EC;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-
-  .menu-favorit-header {
-    text-align: center;
-    margin-bottom: 28px;
-  }
-
-  .menu-favorit-header .subtitle {
-    color: #d97706;
-    font-style: italic;
-    font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 6px;
-  }
-
-  .menu-favorit-header h2 {
-    font-size: 28px;
-    color: #1f2937;
-    margin: 0 0 10px 0;
+.menu-favorit-header h2 {
+    color: #4d101d;
+    font-size: clamp(24px, 3vw, 34px);
     font-weight: 700;
-  }
+    margin-bottom: 12px;
+}
 
-  .menu-favorit-header .quote {
-    color: #4b5563;
+.menu-favorit-header .quote {
+    color: #756b6d;
     max-width: 600px;
-    margin: 0 auto;
+    margin: auto;
     font-size: 14px;
-    line-height: 1.5;
-  }
+    line-height: 1.7;
+}
 
-  .produk-img {
-    height: 150px;
+/* Kartu produk */
+.produk-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #eee4d9;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.produk-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(77, 16, 29, .13);
+}
+
+/* Foto kotak */
+.produk-img-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #f5f1eb;
+    overflow: hidden;
+    position: relative;
+}
+
+.produk-img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-  }
+    display: block;
+}
 
-  @media (min-width: 768px) {
-    .produk-img {
-      height: 180px;
+/* Informasi produk */
+.produk-info {
+    padding: 13px;
+}
+
+.produk-nama {
+    color: #333;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.4;
+    min-height: 42px;
+    margin-bottom: 9px;
+}
+
+.produk-harga {
+    color: #b1273c;
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.produk-stok {
+    color: #777;
+    font-size: 13px;
+}
+
+.badge-stok {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.stok-ada {
+    background: #198754;
+    color: white;
+}
+
+.stok-habis {
+    background: #6c757d;
+    color: white;
+}
+
+@media (max-width: 575px) {
+    .menu-favorit-section {
+        padding: 25px 8px;
     }
+
+    .produk-info {
+        padding: 10px;
+    }
+
+    .produk-nama {
+        font-size: 13px;
+    }
+
+    .produk-harga {
+        font-size: 15px;
+    }
+}
 </style>
 
 <section class="menu-favorit-section">
-  <div class="container" >
-    <div class="menu-favorit-header">
-      <p class="subtitle">Cita Rasa Asli</p>
-      <h2 style="font-family: 'revert-layer';">Oleh-Oleh &amp; Hidangan Khas Purbalingga</h2>
-      <p class="quote">
-        "Keaslian rasa tradisional dalam setiap gigitan. Temukan beragam hidangan favorit dan buah tangan istimewa untuk keluarga di rumah."
-      </p>
-    </div>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
-      <?php if (!empty($data)): ?>
-        <?php foreach ($data as $d): ?>
-          <?php
-            $nama = htmlspecialchars($d['nama_produk'] ?? 'Produk');
-            $kategori = htmlspecialchars($d['kategori'] ?? 'Mirasa Putra');
-            $deskripsi = htmlspecialchars($d['deskripsi'] ?? '');
-            $harga = number_format((float) ($d['harga'] ?? 0), 0, ',', '.');
-            $foto = !empty($d['foto'])
-              ? htmlspecialchars($d['foto'])
-              : 'https://placehold.co/400x250/e9ecef/495057?text=' . urlencode($nama);
+    <div class="container">
 
-            $stok = (int) ($d['stok'] ?? 0);
-            $tersedia = $stok > 0;
-          ?>
-          <div class="col">
-            <div class="gallery-card card-marun h-100 shadow-sm border-light-subtle">
-              <div class="position-relative">
-                <img src="<?= $foto; ?>"
-                     class="card-img-top produk-img"
-                     alt="<?= $nama; ?>">
-                <?php if ($tersedia): ?>
-                  <span class="badge text-bg-success position-absolute top-0 end-0 m-2">Tersedia</span>
-                <?php else: ?>
-                  <span class="badge text-bg-secondary position-absolute top-0 end-0 m-2">Habis</span>
-                <?php endif; ?>
-              </div>
-              <div class="card-body d-flex flex-column p-3">
-                <div class="small text-muted mb-1"><?= $kategori; ?></div>
-                <h5 class="card-title fw-bold fs-6 mb-2"><?= $nama; ?></h5>
-                <p class="card-text text-secondary small flex-grow-1 mb-2">
-                  <?= $deskripsi; ?>
-                </p>
-                <div class="d-flex justify-content-between align-items-center mt-auto pt-1">
-                  <span class="fs-6 fw-bold text-primary">Rp <?= $harga; ?></span>
-                  <span class="small text-muted">Stok: <?= $stok; ?></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      <?php else: ?>
-        <div class="col-12 text-center text-muted py-4">
-          Belum ada data produk yang ditampilkan.
+        <div class="menu-favorit-header">
+            <p class="subtitle">Cita Rasa Asli</p>
+
+            <h2>
+                Oleh-Oleh &amp; Hidangan Khas Purbalingga
+            </h2>
+
+            <p class="quote">
+                "Keaslian rasa tradisional dalam setiap gigitan.
+                Temukan beragam hidangan favorit dan buah tangan
+                istimewa untuk keluarga di rumah."
+            </p>
         </div>
-      <?php endif; ?>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+
+            <?php if (!empty($data)): ?>
+
+                <?php foreach ($data as $d): ?>
+
+                    <?php
+                    $nama = htmlspecialchars(
+                        $d['nama_produk'] ?? 'Produk'
+                    );
+
+                    $harga = number_format(
+                        (float)($d['harga'] ?? 0),
+                        0,
+                        ',',
+                        '.'
+                    );
+
+                    $stok = (int)($d['stok'] ?? 0);
+                    $tersedia = $stok > 0;
+
+                    // Ambil nama foto dari database
+                    $namaFoto = trim($d['foto'] ?? '');
+
+                    // Arahkan ke folder uploads/produk
+                    if (!empty($namaFoto)) {
+                        $foto = '../uploads/produk/' .
+                                rawurlencode(basename($namaFoto));
+                    } else {
+                        $foto = 'https://placehold.co/400x400/e9ecef/495057?text=Produk';
+                    }
+                    ?>
+
+                    <div class="col">
+                        <div class="produk-card">
+
+                            <!-- Foto produk -->
+                            <div class="produk-img-wrapper">
+
+                                <img
+                                    src="<?= htmlspecialchars($foto); ?>"
+                                    class="produk-img"
+                                    alt="<?= $nama; ?>"
+                                    loading="lazy"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/400x400/e9ecef/495057?text=Foto+Tidak+Ada';"
+                                >
+
+                                <?php if ($tersedia): ?>
+                                    <span class="badge-stok stok-ada">
+                                        Tersedia
+                                    </span>
+                                <?php else: ?>
+                                    <span class="badge-stok stok-habis">
+                                        Habis
+                                    </span>
+                                <?php endif; ?>
+
+                            </div>
+
+                            <!-- Informasi produk -->
+                            <div class="produk-info">
+
+                                <div class="produk-nama">
+                                    <?= $nama; ?>
+                                </div>
+
+                                <div class="produk-harga">
+                                    Rp <?= $harga; ?>
+                                </div>
+
+                                <div class="produk-stok">
+                                    Stok: <?= $stok; ?>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                <?php endforeach; ?>
+
+            <?php else: ?>
+
+                <div class="col-12 text-center text-muted py-4">
+                    Belum ada produk yang ditampilkan.
+                </div>
+
+            <?php endif; ?>
+
+        </div>
     </div>
-  </div>
 </section>
-<style>
-/* Penyegaran katalog produk; tidak menambahkan fitur transaksi/pemesanan */
-.menu-favorit-section { padding:clamp(28px,4vw,52px) 12px!important;background:#fbf7ef!important;border-radius:18px; }
-.menu-favorit-header { margin-bottom:36px!important; }
-.menu-favorit-header .subtitle { color:#a4772b!important;text-transform:uppercase;letter-spacing:2px;font-style:normal!important;font-size:.78rem!important; }
-.menu-favorit-header h2 { color:#4d101d!important;font-size:clamp(1.55rem,3vw,2.25rem)!important;letter-spacing:-.5px; }
-.menu-favorit-header .quote { color:#756b6d!important;font-size:.96rem!important;line-height:1.75!important; }
-.menu-favorit-section .row { --bs-gutter-y:1.5rem; }
-.menu-favorit-section .gallery-card { height:100%;background:#fff;border:1px solid #eee4d9!important;border-radius:16px!important;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease; }
-.menu-favorit-section .gallery-card:hover { transform:translateY(-5px);box-shadow:0 14px 30px #4d101d18!important; }
-.produk-img { height:170px!important;width:100%;object-fit:cover;background:#f0e9df; }
-.menu-favorit-section .card-body { padding:16px!important; }
-.menu-favorit-section .card-body .small.text-muted { color:#9a7a48!important;font-weight:650;letter-spacing:.3px; }
-.menu-favorit-section .card-title { color:#4d101d!important;line-height:1.4;min-height:2.7em; }
-.menu-favorit-section .card-text { color:#756b6d!important;line-height:1.6; }
-.menu-favorit-section .fs-6.fw-bold.text-primary { color:#8b2638!important;font-size:1rem!important; }
-.menu-favorit-section .badge { padding:7px 10px;border-radius:20px;font-weight:650; }
-@media(max-width:575.98px) {
- .menu-favorit-section { padding:24px 6px!important; }
- .menu-favorit-section .card-body { padding:11px!important; }
- .menu-favorit-section .card-title { font-size:.9rem!important; }
- .menu-favorit-section .card-text { font-size:.78rem!important; }
- .produk-img { height:150px!important; }
-}
-</style>

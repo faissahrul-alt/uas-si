@@ -331,7 +331,12 @@ $file = $halaman[$page] ?? 'dashboard.php';
         <div class="sidebar-brand">
             <a href="index.php?page=dashboard" class="brand-link">
                 <span class="brand-image opacity-100">
-                    <i class="bi bi-shop fs-4"></i>
+                    <img src="../assest/img/logo.jfif"
+     alt="Logo"
+     width="35"
+     height="35"
+      class="rounded-circle"
+     style="object-fit: cover;">
                 </span>
 
                 <span class="brand-text fw-bold">
