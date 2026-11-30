@@ -1,0 +1,139 @@
+/* Warna background utama halaman */
+body.bg-charcoal {
+  background-color: #1E2024;
+  color: #F8F4EC;
+}
+
+body.bg-gading {
+  background-color: #F8F4EC;
+  color: #22252A;
+}
+
+body.bg-marun-gelap {
+  background-color: #2A1418;
+  color: #F8F4EC;
+}
+
+/* Buat wrapper utama transparan agar warna body terlihat */
+body.bg-charcoal .content-wrapper,
+body.bg-charcoal main,
+body.bg-gading .content-wrapper,
+body.bg-gading main,
+body.bg-marun-gelap .content-wrapper,
+body.bg-marun-gelap main {
+  background-color: transparent !important;
+}
+/
+
+/* Opsi B: Kartu tetap putih gading, tapi judul & aksen pakai marun */
+.gallery-card.card-aksen-marun {
+  background-color: #F8F4EC !important;
+  color: #22252A !important;
+  border: 1px solid rgba(139, 30, 45, 0.35) !important;
+  border-top: 4px solid #7A1C28 !important;
+}
+
+.gallery-card.card-aksen-marun .fw-semibold {
+  color: #5C111B !important;
+}
+
+.gallery-card.card-aksen-marun .text-body-secondary {
+  color: #3A3F47 !important;
+}
+.bg-gading {
+  background-color: #F8F5EE !important;
+  color: #212529;
+}
+
+.app-wrapper,
+.app-main,
+.app-content {
+  background-color: transparent !important;
+}
+ .menu-favorit-section {
+    padding: 40px 16px;
+    background-color:#F8F4EC;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .menu-favorit-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .menu-favorit-header .subtitle {
+    color: #d97706;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .menu-favorit-header h2 {
+    font-size: 28px;
+    color: #1f2937;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+  }
+
+  .menu-favorit-header .quote {
+    color: #4b5563;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .produk-img {
+    height: 150px;
+    object-fit: cover;
+  }
+
+  @media (min-width: 768px) {
+    .produk-img {
+      height: 180px;
+    }
+    <style>
+  .menu-favorit-section {
+    padding: 40px 16px;
+    background-color:#F8F4EC;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .menu-favorit-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .menu-favorit-header .subtitle {
+    color: #d97706;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .menu-favorit-header h2 {
+    font-size: 28px;
+    color: #1f2937;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+  }
+
+  .menu-favorit-header .quote {
+    color: #4b5563;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .produk-img {
+    height: 150px;
+    object-fit: cover;
+  }
+
+  @media (min-width: 768px) {
+    .produk-img {
+      height: 180px;
+    }
